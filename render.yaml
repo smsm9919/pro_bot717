@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: pro-bingx-futures-protected-v2
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn fix_bind_port:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: BINGX_API_KEY
+      - key: BINGX_API_SECRET
+      - key: TRADE_MODE
+        value: "live"
+      - key: BINGX_GA
